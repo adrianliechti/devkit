@@ -36,7 +36,7 @@ func PortFlag(name string) *cli.IntFlag {
 // MustPortOrRandom returns the port given on the command line, or a free port
 // (preferring the given one) when the flag was not set.
 func MustPortOrRandom(ctx context.Context, cmd *cli.Command, name string, preference int) int {
-	if port := int(cmd.Int(PortFlagName(name))); port > 0 {
+	if port, _ := PortFlag(name).Lookup(cmd); port > 0 {
 		return port
 	}
 

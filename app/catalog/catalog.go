@@ -16,7 +16,7 @@ const (
 	KindKey = "local.devkit.kind"
 )
 
-func selectContainer(ctx context.Context, client engine.Client, kind string, all bool) (*engine.Container, error) {
+func selectContainer(ctx context.Context, client engine.Client, kind string, all bool) (engine.Container, error) {
 	containers, err := client.List(ctx, engine.ListOptions{
 		All: all,
 
@@ -26,27 +26,21 @@ func selectContainer(ctx context.Context, client engine.Client, kind string, all
 	})
 
 	if err != nil {
-		return nil, err
+		return engine.Container{}, err
 	}
 
-	var items []string
-
-	for _, i := range containers {
-		items = append(items, i.Name)
+	if len(containers) == 0 {
+		return engine.Container{}, errors.New("no containers found")
 	}
 
-	if len(items) == 0 {
-		return nil, errors.New("no container(s) found")
+	picker := cli.Picker[engine.Container]{Label: "select container"}
+	for _, c := range containers {
+		picker.Items = append(picker.Items, cli.Choice[engine.Container]{
+			Label: c.Name, Description: c.Image, Keywords: c.ID, Value: c,
+		})
 	}
 
-	i, _, err := cli.Select("select container", items)
-
-	if err != nil {
-		return nil, err
-	}
-
-	container := containers[i]
-	return &container, nil
+	return picker.Select()
 }
 
 func MustContainer(ctx context.Context, client engine.Client, kind string, all bool) engine.Container {
@@ -56,7 +50,7 @@ func MustContainer(ctx context.Context, client engine.Client, kind string, all b
 		cli.Fatal(err)
 	}
 
-	return *container
+	return container
 }
 
 func printContainerInfo(container engine.Container, info map[string]string) {

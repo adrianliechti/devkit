@@ -36,13 +36,12 @@ var Command = &cli.Command{
 			"python",
 		}
 
-		i, _, err := cli.Select("select stack", items)
+		_, stack, err := cli.Select("select stack", items)
 
 		if err != nil {
 			return err
 		}
 
-		stack := strings.ToLower(items[i])
 		port := app.MustPortOrRandom(ctx, cmd, "", 3000)
 
 		return startCode(ctx, client, stack, port)
