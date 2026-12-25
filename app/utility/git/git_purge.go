@@ -17,6 +17,8 @@ var purgeCommand = &cli.Command{
 	Name:  "purge",
 	Usage: "purge blobs in repository",
 
+	ArgsUsage: "[FILE ...]",
+
 	Action: func(ctx context.Context, cmd *cli.Command) error {
 		files := cmd.Args().Slice()
 		return purge(ctx, files)

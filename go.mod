@@ -1,10 +1,10 @@
 module github.com/adrianliechti/devkit
 
-go 1.24.2
+go 1.25.0
 
 require (
 	github.com/Masterminds/semver v1.5.0
-	github.com/adrianliechti/go-cli v0.0.11-0.20260119185129-a02590c71182
+	github.com/adrianliechti/go-cli v0.1.0
 	github.com/cpuguy83/dockercfg v0.3.2
 	github.com/distribution/reference v0.6.0
 	github.com/docker/docker v28.5.2+incompatible
@@ -12,7 +12,7 @@ require (
 	github.com/docker/go-units v0.5.0
 	github.com/labstack/echo/v4 v4.15.0
 	github.com/sethvargo/go-password v0.3.1
-	golang.org/x/term v0.39.0
+	golang.org/x/term v0.45.0
 )
 
 require (
@@ -33,7 +33,6 @@ require (
 	github.com/opencontainers/go-digest v1.0.0 // indirect
 	github.com/opencontainers/image-spec v1.1.0 // indirect
 	github.com/pkg/errors v0.9.1 // indirect
-	github.com/urfave/cli/v3 v3.6.2 // indirect
 	github.com/valyala/bytebufferpool v1.0.0 // indirect
 	github.com/valyala/fasttemplate v1.2.2 // indirect
 	go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp v0.57.0 // indirect
@@ -44,7 +43,7 @@ require (
 	go.opentelemetry.io/otel/trace v1.32.0 // indirect
 	golang.org/x/crypto v0.46.0 // indirect
 	golang.org/x/net v0.48.0 // indirect
-	golang.org/x/sys v0.40.0 // indirect
+	golang.org/x/sys v0.47.0 // indirect
 	golang.org/x/text v0.32.0 // indirect
 	golang.org/x/time v0.14.0 // indirect
 	gotest.tools/v3 v3.5.1 // indirect
